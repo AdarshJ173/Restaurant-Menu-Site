@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Vista - Interactive Restaurant Menu Experience</title>
+    <meta name="description" content="Experience our culinary journey through an innovative interactive menu with drag-and-drop ordering">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-plate">🍽️</div>
+            <p>Preparing your table...</p>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Discover Our Culinary Journey</h1>
+            <p class="hero-subtitle">An immersive dining experience where every dish tells a story</p>
+            <div class="testimonial">
+                <blockquote>
+                    <p>"Orders increased significantly with this innovative menu experience!"</p>
+                    <cite>- Maria Rodriguez, Restaurant Owner</cite>
+                </blockquote>
+            </div>
+            <button class="cta-button" onclick="scrollToMenu()">Begin Your Journey</button>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">Bella Vista</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="order-summary-btn" onclick="toggleOrderTray()">
+                <span class="tray-icon">🛒</span>
+                <span class="item-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Interactive Menu Section -->
+        <section class="menu-section" id="menu">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Our Virtual Table</h2>
+                    <p class="section-subtitle">Drag dishes to your tray to create your perfect meal</p>
+                </div>
+
+                <!-- Table Surface -->
+                <div class="virtual-table" id="virtual-table">
+                    <div class="table-surface">
+                        <div class="table-centerpiece">
+                            <div class="centerpiece-icon">🕯️</div>
+                            <p>Welcome to your table</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Categories -->
+                <div class="menu-categories">
+                    <button class="category-btn active" data-category="all">All Dishes</button>
+                    <button class="category-btn" data-category="appetizers">Appetizers</button>
+                    <button class="category-btn" data-category="mains">Main Courses</button>
+                    <button class="category-btn" data-category="desserts">Desserts</button>
+                    <button class="category-btn" data-category="beverages">Beverages</button>
+                </div>
+
+                <!-- Dish Serving Area -->
+                <div class="dish-serving-area" id="dish-serving-area">
+                    <!-- Dishes will be dynamically loaded here -->
+                </div>
+
+                <!-- Spin the Bottle Game -->
+                <div class="recommendation-game">
+                    <h3>Feeling adventurous?</h3>
+                    <button class="spin-bottle-btn" onclick="spinForRecommendation()">
+                        <span class="bottle-icon">🍾</span>
+                        Spin for Surprise!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section class="location-section" id="location">
+            <div class="container">
+                <div class="napkin-fold" id="napkin-fold">
+                    <div class="napkin-content">
+                        <h2 class="section-title">Find Us</h2>
+                        <div class="location-grid">
+                            <div class="location-info">
+                                <div class="info-item">
+                                    <span class="info-icon">📍</span>
+                                    <div>
+                                        <h3>Address</h3>
+                                        <p>123 Culinary Street<br>Foodie District, FL 12345</p>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-icon">🕐</span>
+                                    <div>
+                                        <h3>Hours</h3>
+                                        <p>Mon-Thu: 11:00 AM - 10:00 PM<br>
+                                           Fri-Sat: 11:00 AM - 11:00 PM<br>
+                                           Sun: 12:00 PM - 9:00 PM</p>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-icon">📞</span>
+                                    <div>
+                                        <h3>Contact</h3>
+                                        <p>(555) 123-4567<br>hello@bellavista.com</p>
+                                    </div>
+                                </div>
+                                <div class="distance-info" id="distance-info">
+                                    <span class="info-icon">🗺️</span>
+                                    <div>
+                                        <h3>Distance</h3>
+                                        <p id="distance-text">Click to calculate</p>
+                                        <button onclick="calculateDistance()" class="distance-btn">Get Directions</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="location-map">
+                                <div class="map-container">
+                                    <iframe 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.123456789!2d-74.006!3d40.7128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDBCwrA0Mic0NS42Ik4gNzTCsDAwJzIxLjYiVw!5e0!3m2!1sen!2sus!4v1234567890123"
+                                        width="100%" 
+                                        height="300" 
+                                        style="border:0;" 
+                                        allowfullscreen="" 
+                                        loading="lazy" 
+                                        referrerpolicy="no-referrer-when-downgrade"
+                                        title="Restaurant Location Map">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Order Tray Sidebar -->
+    <div class="order-tray" id="order-tray">
+        <div class="tray-header">
+            <h3>Your Order</h3>
+            <button class="close-tray" onclick="toggleOrderTray()">×</button>
+        </div>
+        <div class="tray-content" id="tray-content">
+            <div class="empty-tray">
+                <div class="empty-icon">🍽️</div>
+                <p>Your tray is empty</p>
+                <small>Drag items here to add them to your order</small>
+            </div>
+        </div>
+        <div class="tray-footer">
+            <div class="total-section">
+                <div class="subtotal">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="tax">
+                    <span>Tax (8.5%):</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="total">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkout-btn" disabled>
+                <span class="btn-text">Place Order</span>
+                <span class="btn-icon">🚀</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Dish Detail Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="dish-modal" id="dish-modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-content">
+                <!-- Content will be dynamically filled -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Portfolio Project</h3>
+                    <p>This interactive menu demonstrates advanced web development skills including drag-and-drop functionality, responsive design, and engaging user experiences.</p>
+                    <a href="#" class="view-project-btn">
+                        <span>View Full Project</span>
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+                <div class="footer-section">
+                    <h3>Technologies Used</h3>
+                    <ul>
+                        <li>HTML5 & CSS3</li>
+                        <li>Vanilla JavaScript</li>
+                        <li>Responsive Design</li>
+                        <li>CSS Animations</li>
+                        <li>Local Storage API</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Features</h3>
+                    <ul>
+                        <li>Drag & Drop Ordering</li>
+                        <li>Interactive Animations</li>
+                        <li>Location Integration</li>
+                        <li>Mobile Responsive</li>
+                        <li>Accessibility Compliant</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Interactive Restaurant Menu - Portfolio Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
